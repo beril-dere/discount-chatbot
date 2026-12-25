@@ -1,0 +1,42 @@
+:root { --deep: #b8326b; --soft: #fbe4ec; --line: #efd3de; --muted: #735c66; }
+.block-container { max-width: 1180px; padding: 0 1.5rem 1rem; }
+[data-testid="stHeader"] { display: none; }
+.st-key-topbar { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.wordmark { font-size: 1.3rem; font-weight: 700; color: var(--deep); }
+
+.bubble { width: fit-content; max-width: 78%; padding: 10px 14px; border-radius: 16px;
+          white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+.bubble.shop { background: var(--soft); border-bottom-left-radius: 4px; }
+.bubble.customer { background: var(--deep); color: #fff; margin-left: auto; border-bottom-right-radius: 4px; }
+
+.row { display: flex; align-items: center; gap: 12px; }
+.row img { width: 44px; height: 44px; flex: none; }
+.row b { font-weight: 600; display: block; line-height: 1.25; }
+.row small { color: var(--muted); font-size: .875rem; }
+.line { display: flex; justify-content: space-between; line-height: 26px; }
+.line.total { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; font-weight: 700; font-size: 1.1rem; }
+.title { font-weight: 600; font-size: 1.05rem; }
+
+.st-key-chat { border: 1px solid var(--line); border-radius: 12px; gap: 0; overflow: hidden; }
+.chat-head { background: var(--soft); padding: 12px 18px; }
+.chat-head b { display: block; font-weight: 600; font-size: 1.05rem; }
+.chat-head small { color: var(--muted); font-size: .875rem; }
+.st-key-messages { padding: 18px; gap: 10px; }
+.st-key-compose { padding: 0 18px 16px; }
+.st-key-cart { background: var(--soft); border-radius: 12px; padding: 10px 16px; gap: 2px; }
+.st-key-products { gap: 8px; padding-right: 8px; }
+.st-key-cart button { min-height: 0; }
+[class*="st-key-remove_"] button { padding: 0; height: 26px; }
+.st-key-coupon button, .st-key-coupon input { height: 36px; }
+
+.verdict { padding: 12px 16px; border-radius: 8px; font-weight: 600; }
+.verdict.ok { background: #e2f4e6; color: #0b5120; }
+.verdict.broken { background: #a3161a; color: #fff; }
+
+/* On a computer everything fits the window: only the messages and the product list scroll. */
+@media (min-width: 800px) {
+  .st-key-chat, .st-key-side { min-height: max(480px, calc(100vh - 86px)); }
+  .st-key-side { gap: 8px; }
+  .st-key-chat > div:has(.st-key-messages), .st-key-side > div:has(.st-key-products) { flex: 1 1 0; min-height: 100px; height: auto; }
+  .st-key-messages, .st-key-products { height: 100% !important; }
+}

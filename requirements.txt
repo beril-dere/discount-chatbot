@@ -1,0 +1,6 @@
+anthropic>=2.25,<3
+pydantic>=2
+python-dotenv>=1
+streamlit>=1.60
+matplotlib>=3.8
+pytest>=8
